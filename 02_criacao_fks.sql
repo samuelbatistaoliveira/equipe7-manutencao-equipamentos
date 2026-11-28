@@ -1,0 +1,49 @@
+USE manutencao_industria;
+
+ALTER TABLE EQUIPAMENTO
+ADD CONSTRAINT fk_equipamento_local
+FOREIGN KEY (id_local) REFERENCES LOCAL_OPERACAO (id_local);
+
+ALTER TABLE EQUIPAMENTO
+ADD CONSTRAINT fk_equipamento_fabricante
+FOREIGN KEY (id_fabricante) REFERENCES FABRICANTE (id_fabricante);
+
+ALTER TABLE EQUIPAMENTO
+ADD CONSTRAINT fk_equipamento_categoria
+FOREIGN KEY (id_categoria) REFERENCES CATEGORIA (id_categoria);
+
+ALTER TABLE TECNICO
+ADD CONSTRAINT fk_tecnico_categoria
+FOREIGN KEY (id_categoria) REFERENCES CATEGORIA (id_categoria);
+
+ALTER TABLE PECA
+ADD CONSTRAINT fk_peca_fornecedor
+FOREIGN KEY (id_fornecedor) REFERENCES FORNECEDOR (id_fornecedor);
+
+ALTER TABLE ORDEM_MANUTENCAO
+ADD CONSTRAINT fk_om_equipamento
+FOREIGN KEY (id_equipamento) REFERENCES EQUIPAMENTO (id_equipamento);
+
+ALTER TABLE ORDEM_MANUTENCAO
+ADD CONSTRAINT fk_om_tecnico
+FOREIGN KEY (id_tecnico) REFERENCES TECNICO (id_tecnico);
+
+ALTER TABLE ORDEM_MANUTENCAO
+ADD CONSTRAINT fk_om_tipo_manutencao
+FOREIGN KEY (id_tipo_manutencao) REFERENCES TIPO_MANUTENCAO (id_tipo_manutencao);
+
+ALTER TABLE OM_PECA
+ADD CONSTRAINT fk_ompeca_om
+FOREIGN KEY (id_om) REFERENCES ORDEM_MANUTENCAO (id_om);
+
+ALTER TABLE OM_PECA
+ADD CONSTRAINT fk_ompeca_peca
+FOREIGN KEY (id_peca) REFERENCES PECA (id_peca);
+
+ALTER TABLE PECA_EQUIPAMENTO
+ADD CONSTRAINT fk_pecaequip_peca
+FOREIGN KEY (id_peca) REFERENCES PECA (id_peca);
+
+ALTER TABLE PECA_EQUIPAMENTO
+ADD CONSTRAINT fk_pecaequip_equipamento
+FOREIGN KEY (id_equipamento) REFERENCES EQUIPAMENTO (id_equipamento);
